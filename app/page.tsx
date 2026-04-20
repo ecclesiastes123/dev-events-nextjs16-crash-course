@@ -1,0 +1,31 @@
+import React from 'react'
+import ExploreBtn from "@/app/components/ExploreBtn";
+import EventCards from "@/app/components/EventCards";
+import {events} from "@/lib/constants";
+
+
+const Page = () => {
+    return (
+        <div>
+            <section>
+                <h1 className="text-center">The Hub for Every Dev <br /> Event You Can't Miss</h1>
+                <p className="text-center">Hackathons, Meetups, and Conferences, All in One Place</p>
+                <ExploreBtn />
+
+                <div className="mt-20 space-y-7">
+                    <h3>Featured Events</h3>
+
+                    <ul className='events'>
+                        {events.map((event) => (
+                            <li key={event.title}>
+                            <EventCards {...event}
+                            />
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </section>
+        </div>
+    )
+}
+export default Page
